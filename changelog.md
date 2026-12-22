@@ -2,6 +2,9 @@
 
 Semua perubahan lintas **laporan**, **diagram**, **aplikasi React**, dan **database Supabase** dicatat di sini.
 
+## [2026-12-22] — Aktivasi Tampilan Gambar Markdown di Bab III
+- **Bab III (`laporan/docs/03-bab3-analisis-sistem.md`)**: Menghapus *backtick* di sekeliling sintaks gambar `![...](../assets/*.png)` pada Gambar 3.1–3.6 agar gambar diagram tampil di pratinjau GitHub dan ikut ter-render saat ekspor Pandoc.
+
 ## [2026-12-22] — Otomatisasi Render PlantUML via GitHub Actions
 - **CI/CD (`.github/workflows/render-plantuml.yml`)**: Menambahkan workflow GitHub Actions untuk merender otomatis seluruh file `.puml` di `diagrams/uml/` menjadi `.png` di `laporan/assets/` (dengan Java 17, Graphviz, dan rilis PlantUML terbaru) setiap kali ada perubahan di branch `main` atau dijalankan manual lewat `workflow_dispatch`.
 

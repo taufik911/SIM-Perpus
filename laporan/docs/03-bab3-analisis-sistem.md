@@ -8,7 +8,7 @@ Dalam pemodelan ini terdapat tiga aktor utama—yaitu Anggota Perpustakaan (Maha
 
 **Gambar 3.1** *Use Case Diagram* Sistem Informasi Manajemen Perpustakaan (SIM-Perpus)
 
-`![Use Case Diagram](../assets/use-case.png)` *(sumber: `../../diagrams/uml/use-case.puml`)*
+![Use Case Diagram](../assets/use-case.png) *(sumber: `../../diagrams/uml/use-case.puml`)*
 
 **Penjelasan Use Case Diagram**
 
@@ -167,13 +167,13 @@ Deskripsi skenario *use case* menjabarkan rincian interaksi langkah demi langkah
 
 **Gambar 3.2** *Activity Diagram* UC-04: Reservasi Peminjaman Buku Daring
 
-`![Activity Diagram UC-04](../assets/activity-uc04-reservasi.png)` *(sumber: `../../diagrams/uml/activity-uc04-reservasi.puml`)*
+![Activity Diagram UC-04](../assets/activity-uc04-reservasi.png) *(sumber: `../../diagrams/uml/activity-uc04-reservasi.puml`)*
 
 Berdasarkan Gambar 3.2, *Activity Diagram* menggambarkan alur aktivitas pengajuan reservasi buku secara daring oleh Mahasiswa pada SIM-Perpus, yang berkaitan dengan UC-04 (Reservasi Peminjaman Buku Daring) dan UC-01 (Autentikasi/Login) sebagai prasyaratnya. Diagram disusun dalam bentuk *swimlane* yang terdiri atas dua jalur pelaku, yaitu Mahasiswa dan Sistem Perpustakaan. Pembagian ini memperjelas tanggung jawab masing-masing pihak serta titik interaksi di antara keduanya. Aktivitas yang dilakukan Mahasiswa digambarkan dengan kotak berwarna biru, sedangkan aktivitas yang diproses Sistem digambarkan dengan kotak berwarna merah muda. Simpul keputusan (*decision node*) berbentuk belah ketupat, sedangkan titik awal dan titik akhir aktivitas digambarkan dengan lingkaran sesuai notasi pada keterangan diagram.
 
 **Gambar 3.3** *Activity Diagram* UC-08: Pengembalian Buku & Perhitungan Denda
 
-`![Activity Diagram UC-08](../assets/activity-uc08-kembali.png)` *(sumber: `../../diagrams/uml/activity-uc08-kembali.puml`)*
+![Activity Diagram UC-08](../assets/activity-uc08-kembali.png) *(sumber: `../../diagrams/uml/activity-uc08-kembali.puml`)*
 
 Berdasarkan Gambar 3.3, *Activity Diagram* memodelkan alur proses pengembalian buku pinjaman dan perhitungan denda keterlambatan yang dilakukan oleh Petugas Perpustakaan (UC-08) dengan UC-01 (Autentikasi/Login) sebagai prasyaratnya. Diagram disusun dalam bentuk *swimlane* dengan dua jalur pelaku, yaitu Petugas Perpustakaan dan Sistem Perpustakaan. Setelah petugas memasukkan NIM peminjam atau nomor eksemplar buku, sistem membandingkan tanggal kembali aktual dengan tanggal jatuh tempo. Apabila melewati jatuh tempo, sistem menghitung denda otomatis sebesar Rp1.000 per hari per eksemplar dan petugas memverifikasi pelunasan denda di meja layanan; jika tepat waktu, denda ditetapkan Rp0. Selanjutnya, saat petugas menekan tombol Proses Pengembalian, sistem mengubah status transaksi menjadi Selesai, mencatat tanggal kembali aktual, serta menambah kembali stok buku tersedia (+1).
 
@@ -181,7 +181,7 @@ Berdasarkan Gambar 3.3, *Activity Diagram* memodelkan alur proses pengembalian b
 
 **Gambar 3.4** *Context Diagram* Sistem Informasi Perpustakaan
 
-`![Context Diagram](../assets/context-diagram.png)` *(sumber: `../../diagrams/dfd/context-diagram.drawio`)*
+![Context Diagram](../assets/context-diagram.png) *(sumber: `../../diagrams/dfd/context-diagram.drawio`)*
 
 Berdasarkan Gambar 3.4, *Context Diagram* menggambarkan aliran data antara Sistem Informasi Manajemen Perpustakaan dengan tiga entitas eksternal, yaitu Mahasiswa, Petugas Perpustakaan, dan Pengelola Perpustakaan.
 
@@ -193,7 +193,7 @@ Melalui diagram ini, dapat diketahui batasan sistem, pihak-pihak yang terlibat, 
 
 **Gambar 3.5** DFD Level 0 SIM-Perpus
 
-`![DFD Level 0](../assets/dfd-level-0.png)` *(sumber: `../../diagrams/dfd/dfd-level-0.drawio`)*
+![DFD Level 0](../assets/dfd-level-0.png) *(sumber: `../../diagrams/dfd/dfd-level-0.drawio`)*
 
 Diagram pada Gambar 3.5 menggambarkan aliran data pada Sistem Informasi Manajemen Perpustakaan (SIM-Perpus) Universitas Teknologi Bandung yang terdiri dari delapan proses utama, tiga entitas eksternal, dan enam *data store*. Diagram ini menunjukkan hubungan antara aktivitas mahasiswa, petugas perpustakaan, dan pengelola perpustakaan dengan proses pengolahan serta penyimpanan data di dalam sistem.
 
@@ -224,7 +224,7 @@ Diagram pada Gambar 3.5 menggambarkan aliran data pada Sistem Informasi Manajeme
 
 **Gambar 3.6** Diagram DFD Level 1 Sistem Informasi Manajemen Perpustakaan (SIM-Perpus)
 
-`![DFD Level 1](../assets/dfd-level-1-p3.png)` *(sumber: `../../diagrams/dfd/dfd-level-1-p3.drawio`)*
+![DFD Level 1](../assets/dfd-level-1-p3.png) *(sumber: `../../diagrams/dfd/dfd-level-1-p3.drawio`)*
 
 Berdasarkan Gambar 3.6, DFD Level 1 merupakan hasil dekomposisi dari proses **3.0 Reservasi dan Peminjaman Buku** pada DFD Level 0. Proses ini diuraikan menjadi empat subproses, yaitu **3.1 Validasi Permintaan Reservasi**, **3.2 Pemeriksaan Ketersediaan dan Kelayakan Buku**, **3.3 Konfirmasi Reservasi dan Peminjaman**, serta **3.4 Pencatatan Status dan Riwayat Peminjaman**.
 
