@@ -2,6 +2,9 @@
 
 Semua perubahan lintas **laporan**, **diagram**, **aplikasi React**, dan **database Supabase** dicatat di sini.
 
+## [2026-12-22] — Pembaruan Daftar TODO & Rencana BAB V–VI di README
+- **Dokumentasi (`README.md`)**: Menambahkan baris status BAB V & BAB VI pada tabel tautan cepat serta bagian **Status & Daftar Pekerjaan yang Belum Ada (TODO)** yang memuat struktur lengkap BAB V (5.1–5.5), BAB VI (6.1–6.3), bagian laporan yang belum lengkap, diagram/aset gambar yang belum tersedia, serta komponen `app/` dan `supabase/functions/` yang belum diinisialisasi.
+
 ## [2026-12-22] — Persiapan Repositori GitHub
 - **Dokumentasi (`README.md`)**: Menambahkan halaman utama repositori dalam bahasa Indonesia (identitas & anggota Kelompok 4 TIF RP 25A, tautan cepat laporan 00–05, diagram, skema SQL, struktur folder, aturan bisnis baku, panduan edit/ekspor Pandoc, serta panduan penggunaan bersama Antigravity & Git).
 - **Konfigurasi (`.gitignore`)**: Menambahkan pola `.temp` umum agar file/folder sementara di luar `supabase/.temp/` juga tidak ikut ter-upload.

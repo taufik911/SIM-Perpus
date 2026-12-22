@@ -25,7 +25,9 @@ Repositori *all-in-one* proyek mata kuliah **Rekayasa Perangkat Lunak (3 SKS)** 
 | BAB II | [02-bab2-srs.md](laporan/docs/02-bab2-srs.md) | *Software Requirements Specification* (SRS), User Story, Prioritas & RTM |
 | BAB III | [03-bab3-analisis-sistem.md](laporan/docs/03-bab3-analisis-sistem.md) | Use Case, Activity, Context, DFD & Kamus Data |
 | BAB IV | [04-bab4-evaluasi-model.md](laporan/docs/04-bab4-evaluasi-model.md) | Analisis & Evaluasi Hasil Pemodelan |
-| Daftar Pustaka | [05-daftar-pustaka.md](laporan/docs/05-daftar-pustaka.md) | Referensi laporan |
+| BAB V | *(Belum dibuat)* | Perancangan Arsitektur, Data, dan Deployment |
+| BAB VI | *(Belum dibuat)* | Aspek Kualitas, Keputusan Desain, dan Roadmap Pengembangan |
+| Daftar Pustaka | [05-daftar-pustaka.md](laporan/docs/05-daftar-pustaka.md) | Referensi laporan *(masih kerangka awal)* |
 | Riwayat Perubahan | [changelog.md](changelog.md) | Catatan perubahan lintas laporan, diagram, DB & aplikasi |
 | Panduan Proyek | [AGENTS.md](AGENTS.md) | Konteks, aturan bisnis baku & panduan kerja agen |
 
@@ -70,6 +72,44 @@ sim-perpus/
 - **Batas Pengambilan Reservasi (*Hold*)**: **1 × 24 jam** (batal otomatis jika lewat).
 - **Denda Keterlambatan**: **Rp1.000 per hari per eksemplar**.
 - **Di Luar Ruang Lingkup**: tidak ada *payment gateway* pembayaran denda dan tidak ada layanan pengiriman buku ke alamat mahasiswa.
+
+## Status & Daftar Pekerjaan yang Belum Ada (TODO)
+
+Bagian ini merangkum bab laporan, diagram, aset, serta komponen aplikasi/backend yang **belum tersedia** di repositori saat ini agar mudah dipantau bersama Kelompok 4.
+
+### 1. Rencana BAB V & BAB VI Laporan
+
+- [ ] **BAB V — Perancangan Arsitektur, Data, dan Deployment**
+  - [ ] 5.1 Pendekatan Arsitektur Perangkat Lunak
+  - [ ] 5.2 Diagram Arsitektur Aplikasi
+  - [ ] 5.3 Pemetaan Komponen / Modul Utama Aplikasi
+  - [ ] 5.4 Perancangan Data (*Entity Relationship Diagram* / ERD)
+  - [ ] 5.5 Rancangan Lingkungan Deployment
+- [ ] **BAB VI — Aspek Kualitas, Keputusan Desain, dan Roadmap Pengembangan**
+  - [ ] 6.1 Tiga Aspek Kualitas Perangkat Lunak Utama
+  - [ ] 6.2 Keputusan Desain Utama dan Alasannya
+  - [ ] 6.3 Roadmap Pekerjaan Selanjutnya (Pertemuan 10 menuju UAS)
+
+> **Catatan**: Setelah file BAB V dan BAB VI dibuat di [laporan/docs/](laporan/docs/), sesuaikan urutan penomoran dengan [05-daftar-pustaka.md](laporan/docs/05-daftar-pustaka.md), perbarui Daftar Isi/Tabel/Gambar di [00-sampul-dan-daftar.md](laporan/docs/00-sampul-dan-daftar.md), dan tambahkan kedua file tersebut ke array `$docs` di [export.ps1](laporan/scripts/export.ps1).
+
+### 2. Bagian Laporan yang Masih Perlu Dilengkapi
+
+- [ ] [05-daftar-pustaka.md](laporan/docs/05-daftar-pustaka.md) — masih kerangka awal; perlu dilengkapi referensi buku/jurnal/dokumentasi yang dipakai (mis. Pressman, Sommerville, OMG UML 2.5.1, SLiMS).
+- [ ] [03-bab3-analisis-sistem.md](laporan/docs/03-bab3-analisis-sistem.md) (Subbab 3.7 Kamus Data) — belum mencantumkan tabel `staf`, dan tabel `Anggota` masih mencantumkan kolom `password` (perlu diselaraskan penuh dengan [001_init_schema.sql](supabase/migrations/001_init_schema.sql), termasuk `auth_user_id`, `batas_ambil_reservasi`, `tarif_per_hari`, dan `created_at`).
+- [ ] `laporan/templates/template.docx` — template Word dengan format A4, Times New Roman 12 pt, spasi 1,5, margin 4-3-3-3 cm belum tersedia.
+- [ ] `laporan/docs/lampiran/` & `laporan/data/` — masih kosong (jika ada instrumen kuesioner/wawancara/data uji yang dilampirkan).
+- [ ] `laporan/output/` — belum berisi hasil ekspor akhir Word (`.docx`) maupun PDF.
+
+### 3. Diagram & Aset Gambar
+
+- [ ] [diagrams/uml/](diagrams/uml/) — belum ada `use-case.puml` dan `activity-uc04-reservasi.puml` (sudah dirujuk di BAB III), serta sumber diagram arsitektur aplikasi untuk BAB V (Subbab 5.2).
+- [ ] [diagrams/dfd/](diagrams/dfd/) — belum ada `context-diagram.drawio`, `dfd-level-0.drawio`, dan `dfd-level-1-p3.drawio` (sudah dirujuk di BAB III).
+- [ ] [laporan/assets/](laporan/assets/) — belum ada gambar hasil render PNG (`use-case.png`, `activity-uc04-reservasi.png`, `activity-uc08-kembali.png`, `context-diagram.png`, `dfd-level-0.png`, `dfd-level-1-p3.png`, `erd-sim-perpus.png`, dan diagram arsitektur aplikasi).
+
+### 4. Aplikasi Web (`app/`) & Backend (`supabase/`)
+
+- [ ] [app/](app/) — proyek React (Vite) belum diinisialisasi (`package.json`, konfigurasi Vite, *routing*, dan implementasi halaman di `app/src/pages/` untuk `public/`, `anggota/`, `petugas/`, dan `pengelola/` serta `components/`, `context/`, `hooks/`, `services/`, `styles/`, `utils/`).
+- [ ] [supabase/functions/](supabase/functions/) — belum ada *Edge Function* / mekanisme terjadwal untuk pembatalan otomatis reservasi daring (*hold*) yang melewati batas **1 × 24 jam**.
 
 ## Panduan Singkat
 
