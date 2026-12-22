@@ -1,0 +1,52 @@
+@startuml
+title Activity Diagram UC-04: Reservasi Peminjaman Buku Daring
+
+|#EBF5FB|Mahasiswa|
+start
+:Login ke Sistem (NIM);
+
+|#FDEDEC|Sistem Perpustakaan|
+:Validasi Autentikasi;
+if (Login Valid?) then (Tidak)
+  |#EBF5FB|Mahasiswa|
+  :Melihat Pesan Login Gagal;
+  stop
+else (Ya)
+  |#FDEDEC|Sistem Perpustakaan|
+  :Menampilkan Halaman Utama;
+endif
+
+|#EBF5FB|Mahasiswa|
+:Pilih Buku & Cek Stok Real Time;
+:Menekan Tombol Reservasi &\nKonfirmasi Pengajuan;
+
+|#FDEDEC|Sistem Perpustakaan|
+:Memeriksa Status Anggota, Denda Aktif,\ndan Kuota Pinjam (Maks. 3 Eksemplar);
+if (Bebas Denda & Aktif?) then (Tidak)
+  |#EBF5FB|Mahasiswa|
+  :Melihat Pesan Denda / Akun Non-Aktif;
+  stop
+else (Ya)
+  |#FDEDEC|Sistem Perpustakaan|
+  if (Stok > 0?) then (Tidak)
+    |#EBF5FB|Mahasiswa|
+    :Melihat Pesan Stok Habis;
+    stop
+  else (Ya)
+    |#FDEDEC|Sistem Perpustakaan|
+    :Amankan Stok (Hold) & Simpan Reservasi\n(Status: Reservasi, Batas Ambil 1 x 24 Jam);
+    :Menampilkan Kode & Konfirmasi Reservasi;
+  endif
+endif
+
+|#EBF5FB|Mahasiswa|
+:Melihat Kode Reservasi & Status Berhasil;
+
+|#FDEDEC|Sistem Perpustakaan|
+if (Diambil dalam 1 x 24 Jam?) then (Tidak)
+  :Batalkan Reservasi Otomatis &\nKembalikan Stok Tersedia (+1);
+else (Ya)
+  :Lanjut ke Konfirmasi Peminjaman\ndi Meja Layanan (UC-07);
+endif
+stop
+@enduml

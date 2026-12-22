@@ -1,0 +1,62 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+title Use Case Diagram — Sistem Informasi Manajemen Perpustakaan (SIM-Perpus)
+
+actor "Anggota Perpustakaan (Mahasiswa)" as Mahasiswa
+actor "Petugas Perpustakaan" as Petugas
+actor "Pengelola Perpustakaan" as Pengelola
+
+rectangle "Sistem Informasi Manajemen Perpustakaan (SIM-Perpus)" {
+  usecase "UC-01: Autentikasi (Login)" as UC01
+  usecase "UC-02: Pencarian Katalog &\nDetail Buku" as UC02
+  usecase "UC-03: Simpan Buku\n(Bookmark)" as UC03
+  usecase "UC-04: Reservasi Peminjaman\nBuku Daring" as UC04
+  usecase "UC-05: Pemantauan Status &\nRiwayat Pinjam" as UC05
+  usecase "UC-06: Layanan Pesan Bantuan\n(Chat)" as UC06
+  usecase "UC-07: Konfirmasi Reservasi &\nPeminjaman Buku" as UC07
+  usecase "UC-08: Pengembalian Buku &\nPerhitungan Denda" as UC08
+  usecase "UC-09: Manajemen Data\nAnggota" as UC09
+  usecase "UC-10: Manajemen Data\nKoleksi Buku" as UC10
+  usecase "UC-11: Pelaporan Statistik\nSirkulasi Bulanan" as UC11
+}
+
+' Interaksi Anggota Perpustakaan (Mahasiswa)
+Mahasiswa --> UC01
+Mahasiswa --> UC02
+Mahasiswa --> UC03
+Mahasiswa --> UC04
+Mahasiswa --> UC05
+Mahasiswa --> UC06
+
+' Interaksi Petugas Perpustakaan
+UC01 <-- Petugas
+UC06 <-- Petugas
+UC07 <-- Petugas
+UC08 <-- Petugas
+UC09 <-- Petugas
+UC10 <-- Petugas
+
+' Interaksi Pengelola Perpustakaan
+UC01 <-- Pengelola
+UC11 <-- Pengelola
+
+' Relasi <<include>> ke UC-01 (seluruh use case kecuali UC-02)
+UC03 ..> UC01 : <<include>>
+UC04 ..> UC01 : <<include>>
+UC05 ..> UC01 : <<include>>
+UC06 ..> UC01 : <<include>>
+UC07 ..> UC01 : <<include>>
+UC08 ..> UC01 : <<include>>
+UC09 ..> UC01 : <<include>>
+UC10 ..> UC01 : <<include>>
+UC11 ..> UC01 : <<include>>
+
+note bottom of UC02
+  Dapat diakses publik
+  tanpa login (tanpa <<include>> UC-01)
+end note
+
+@enduml

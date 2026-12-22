@@ -2,6 +2,14 @@
 
 Semua perubahan lintas **laporan**, **diagram**, **aplikasi React**, dan **database Supabase** dicatat di sini.
 
+## [2026-12-22] — Pembuatan Diagram UML Use Case & Activity UC-04 serta Audit Aset PNG
+- **Diagram UML (`diagrams/uml/use-case.puml`, `diagrams/uml/activity-uc04-reservasi.puml`)**:
+  - Membuat `use-case.puml` berisi 3 aktor baku (`Anggota Perpustakaan (Mahasiswa)`, `Petugas Perpustakaan`, `Pengelola Perpustakaan`), 11 *use case* (`UC-01`–`UC-11`), serta relasi `<<include>>` ke `UC-01` untuk seluruh *use case* kecuali `UC-02`.
+  - Membuat `activity-uc04-reservasi.puml` dalam format *swimlane* PlantUML 2 jalur (`Mahasiswa` dan `Sistem Perpustakaan`) sesuai Tabel 3.4 dan Tabel 4.2, termasuk validasi login, cek status/denda/kuota maks. 3 eksemplar, cek stok *real-time*, *hold* stok 1 × 24 jam, serta pembatalan otomatis jika melewati batas waktu.
+- **Audit Diagram & Aset (`diagrams/uml/activity-uc08-kembali.puml`, `diagrams/uml/erd-sim-perpus.puml`, `laporan/assets/`)**:
+  - Memverifikasi ulang `activity-uc08-kembali.puml` (sesuai Tabel 3.8, jatuh tempo 7 hari kalender, denda Rp1.000/hari/eksemplar) dan `erd-sim-perpus.puml` (sinkron 1-ke-1 dengan `supabase/migrations/001_init_schema.sql`).
+  - Memeriksa `laporan/assets/`: keenam file PNG (`use-case.png`, `activity-uc04-reservasi.png`, `activity-uc08-kembali.png`, `context-diagram.png`, `dfd-level-0.png`, `dfd-level-1-p3.png`) belum tersedia. Tidak ada isi bab laporan yang diubah.
+
 ## [2026-12-22] — Pembaruan Daftar TODO & Rencana BAB V–VI di README
 - **Dokumentasi (`README.md`)**: Menambahkan baris status BAB V & BAB VI pada tabel tautan cepat serta bagian **Status & Daftar Pekerjaan yang Belum Ada (TODO)** yang memuat struktur lengkap BAB V (5.1–5.5), BAB VI (6.1–6.3), bagian laporan yang belum lengkap, diagram/aset gambar yang belum tersedia, serta komponen `app/` dan `supabase/functions/` yang belum diinisialisasi.
 
