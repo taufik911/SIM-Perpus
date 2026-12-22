@@ -1,0 +1,99 @@
+@startuml
+title Entity Relationship Diagram (ERD) — SIM-Perpus
+hide circle
+skinparam linetype ortho
+
+entity "anggota" as anggota {
+  * <<PK>> nim : VARCHAR(15)
+  --
+  <<UQ, FK>> auth_user_id : UUID
+  * nama_lengkap : VARCHAR(100)
+  * prodi : VARCHAR(50)
+  * no_hp : VARCHAR(15)
+  * status_anggota : status_akun
+  * created_at : TIMESTAMPTZ
+}
+
+entity "staf" as staf {
+  * <<PK>> username_petugas : VARCHAR(50)
+  --
+  <<UQ, FK>> auth_user_id : UUID
+  * nama_lengkap : VARCHAR(100)
+  * role : user_role
+  * status_aktif : status_akun
+  * created_at : TIMESTAMPTZ
+}
+
+entity "koleksi_buku" as koleksi_buku {
+  * <<PK>> id_buku : SERIAL
+  --
+  * <<UQ>> no_eksemplar : VARCHAR(25)
+  * nomor_panggil : VARCHAR(30)
+  * judul : VARCHAR(150)
+  * jenis_koleksi : jenis_koleksi_enum
+  * penulis : VARCHAR(100)
+  * penerbit : VARCHAR(100)
+  * tahun_terbit : SMALLINT
+  * lokasi_rak : VARCHAR(30)
+  * stok : INTEGER
+  * created_at : TIMESTAMPTZ
+}
+
+entity "transaksi_peminjaman" as transaksi_peminjaman {
+  * <<PK>> id_transaksi : SERIAL
+  --
+  <<UQ>> kode_reservasi : VARCHAR(20)
+  * <<FK>> nim : VARCHAR(15)
+  * <<FK>> id_buku : INTEGER
+  <<FK>> username_petugas : VARCHAR(50)
+  tanggal_reservasi : TIMESTAMPTZ
+  batas_ambil_reservasi : TIMESTAMPTZ
+  tanggal_pinjam : DATE
+  tanggal_jatuh_tempo : DATE
+  tanggal_kembali : DATE
+  * status_transaksi : status_transaksi_enum
+  * created_at : TIMESTAMPTZ
+}
+
+entity "bookmark" as bookmark {
+  * <<PK>> id_bookmark : SERIAL
+  --
+  * <<FK, UQ>> nim : VARCHAR(15)
+  * <<FK, UQ>> id_buku : INTEGER
+  * tanggal_simpan : TIMESTAMPTZ
+}
+
+entity "denda" as denda {
+  * <<PK>> id_denda : SERIAL
+  --
+  * <<FK, UQ>> id_transaksi : INTEGER
+  * jumlah_hari_telat : INTEGER
+  * tarif_per_hari : INTEGER
+  * nominal_denda : INTEGER
+  * status_denda : status_denda_enum
+  tanggal_bayar : DATE
+}
+
+entity "pesan_chat" as pesan_chat {
+  * <<PK>> id_pesan : SERIAL
+  --
+  * <<FK>> nim : VARCHAR(15)
+  <<FK>> username_petugas : VARCHAR(50)
+  * pengirim : pengirim_chat_enum
+  * isi_pesan : TEXT
+  * waktu_kirim : TIMESTAMPTZ
+  * status_baca : status_baca_enum
+}
+
+anggota ||--o{ transaksi_peminjaman : "melakukan"
+koleksi_buku ||--o{ transaksi_peminjaman : "dipinjam dalam"
+staf |o--o{ transaksi_peminjaman : "memverifikasi"
+
+anggota ||--o{ bookmark : "menyimpan"
+koleksi_buku ||--o{ bookmark : "ditandai pada"
+
+transaksi_peminjaman ||--o| denda : "memiliki"
+
+anggota ||--o{ pesan_chat : "mengirim/menerima"
+staf |o--o{ pesan_chat : "membalas"
+@enduml

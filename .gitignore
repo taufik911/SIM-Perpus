@@ -1,0 +1,20 @@
+# Dependencies & build
+app/node_modules/
+app/dist/
+
+# Environment & secrets
+app/.env
+app/.env.local
+app/.env.*.local
+.env
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.tmp
+~$*.docx
+
+# Supabase & general local temp
+.temp
+supabase/.branches/
+supabase/.temp/

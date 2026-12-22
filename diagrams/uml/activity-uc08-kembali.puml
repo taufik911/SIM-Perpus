@@ -1,0 +1,36 @@
+@startuml
+title Activity Diagram UC-08: Pengembalian Buku & Perhitungan Denda
+
+|#EBF5FB|Petugas Perpustakaan|
+start
+:Login ke Sistem (UC-01);
+:Membuka Menu Pengembalian Buku;
+:Memasukkan NIM Peminjam atau Nomor Eksemplar Buku;
+
+|#FDEDEC|Sistem Perpustakaan|
+:Mencari & Menampilkan Rincian Peminjaman Aktif;
+:Membandingkan Tanggal Kembali Aktual dengan Tanggal Jatuh Tempo (7 Hari Kalender);
+
+if (Melewati Tanggal Jatuh Tempo?) then (Ya)
+  :Menghitung Selisih Hari Keterlambatan;
+  :Menghitung Denda Otomatis\n(Rp1.000 x hari telat x eksemplar);
+  :Menampilkan Nominal Denda;
+  |#EBF5FB|Petugas Perpustakaan|
+  :Memverifikasi Pelunasan Denda di Meja Layanan;
+else (Tidak)
+  |#FDEDEC|Sistem Perpustakaan|
+  :Menetapkan Denda = Rp0;
+endif
+
+|#EBF5FB|Petugas Perpustakaan|
+:Menekan Tombol Proses Pengembalian;
+
+|#FDEDEC|Sistem Perpustakaan|
+:Mengubah Status Transaksi Menjadi "Selesai";
+:Mencatat Tanggal Kembali Aktual & Catatan Denda;
+:Menambah Stok Buku Tersedia (+1);
+
+|#EBF5FB|Petugas Perpustakaan|
+:Melihat Konfirmasi Pengembalian Selesai;
+stop
+@enduml
